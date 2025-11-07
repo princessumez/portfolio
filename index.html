@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Graphics Genie | Princess Umez Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Dark mode styles */
+    body.dark-mode {
+      background-color: #121212;
+      color: #eee;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    header.dark-mode {
+      background-color: #001a33;
+    }
+
+    .profile-container {
+      margin-bottom: 20px;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      display: inline-block;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 0 auto 10px auto;
+      max-width: max-content;
+    }
+
+    .subtitle {
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: white;
+    }
+
+    .slogan {
+      font-size: 1.1em;
+      color: #cccccc;
+      font-style: italic;
+      margin-top: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      box-sizing: border-box;
+      border-left: 4px solid #cc0000;
+      padding-left: 10px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: marquee 10s linear infinite;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Toggle button */
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+      z-index: 100;
+    }
+
+    .theme-toggle:hover {
+      background-color: white;
+      color: #003366;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #002244;
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #cc0000;
+    }
+
+    /* Dark mode nav */
+    body.dark-mode nav {
+      background-color: #001522;
+    }
+
+    /* Section */
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* Project gallery and design section */
+    .design-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .design-item {
+      width: 300px;
+      margin: 15px;
+      text-align: center;
+    }
+
+    .design-item img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .design-item img:hover {
+      transform: scale(1.05);
+    }
+
+    .design-item p {
+      margin-top: 10px;
+      font-size: 0.95em;
+    }
+
+    /* About */
+    .about {
+      background-color: #e8f0fc;
+      padding: 30px;
+      border-left: 8px solid #003366;
+      border-radius: 10px;
+    }
+
+    /* Dark mode about */
+    body.dark-mode .about {
+      background-color: #203040;
+      border-left-color: #66aaff;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #003366;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer.dark-mode {
+      background-color: #001a33;
+    }
+
+    /* Contact links */
+    .contact-links a {
+      display: inline-block;
+      margin: 0 10px;
+      color: #0066cc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-links a:hover {
+      color: #cc0000;
+    }
+
+    /* Dark mode contact */
+    body.dark-mode .contact-links a {
+      color: #66aaff;
+    }
+
+    /* Headings */
+    h2 {
+      color: #003366;
+      border-bottom: 2px solid #cc0000;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    body.dark-mode h2 {
+      color: #66aaff;
+      border-color: #cc0000;
+    }
+
+    /* Button */
+    .cta-button {
+      background-color: #cc0000;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 20px;
+    }
+
+    .cta-button:hover {
+      background-color: #990000;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="profile-container">
+      <img src="https://media.licdn.com/dms/image/v2/D4D03AQGYp50mGMco1w/profile-displayphoto-shrink_200_200/B4DZdCwSa4H4Ac-/0/1749171645206?e=2147483647&v=beta&t=-nv5PGARuYOacAmLbiDDmUjr9IiqCkzWQER0LIiwgNA" alt="Princess Umez Profile Photo" class="profile-pic" />
+    </div>
+    <h1>Graphics Genie</h1>
+    <p class="subtitle">Graphic Artist | Product Designer | Digital Illusionist</p>
+    <p class="slogan"><em>Creating Magical Designs</em></p>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">Toggle Dark Mode</button>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#work">Portfolio</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </nav>
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about">
+      <p>I'm Princess Umez, the creative mind behind <strong>Graphics Genie</strong>. I breathe life into brands with bold visuals and user-centric designs that solve real problems. From graphic design and branding to photo manipulation and product design, my work blends logic, magic, and aesthetic clarity.</p>
+      <p>I believe that visuals aren’t just about beauty—they’re about results. Whether I’m reducing cognitive friction in a product flow or transforming a photo into a surreal visual story, my process is strategic, intentional, and refreshingly outcome-focused.</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Featured Projects</h2>
+    <div class="design-section">
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.24_0dab4597.jpg" alt="Brand Identity for Beauty Startup" class="modal-trigger" />
+        <p>Brand identity for a beauty startup — clean, modern logo system.</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.16.53_44f51038.jpg" alt="Flyer for Bakery Class" class="modal-trigger" />
+        <p>Flyer design for a bakery class that boosted registrations by 80%.</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.16.54_fc50a18d.jpg" alt="Flyer for real estate" class="modal-trigger" />
+        <p>A Real Estate Flyer Design.</p>
+      </div>
+      <div class="design-item">
+        <img src="Food App Replication.jpg" alt="Onboarding Food App" class="modal-trigger" />
+        <p>Replicated a clean, mobile-responsive onboarding flow for a food app found on pinterest with visually rich food images and slides.</p>
+      </div>
+      <div class="design-item">
+        <img src="Food Onboarding App.png" alt="Onboarding Food App" class="modal-trigger" />
+        <p>Designed an onboarding flow for a food delivery app. The screens guide new users with visually rich food images and concise messages.</p>
+      </div>
+      <div class="design-item">
+        <img src="Frame 21.jpg" alt="Pet Adoption and Purchase App" class="modal-trigger" />
+        <p>A mobile app interface that allows users to explore and purchase pets like dogs, cats, fish, and reptiles. Included onboarding, login, product filters, and detailed pet pages</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.16.53_44cf6e49.jpg" alt="Wedding Anniversary invitation" class="modal-trigger" />
+        <p>Wedding Anniversary invitation — clean and luxurious.</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.57.50_0fe798a2.jpg" alt="Electrical Company Branding" class="modal-trigger" />
+        <p>Brand identity for an electrical company — bold and professional.</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.16.54_302a94d0.jpg" alt="Salon Flyer design" class="modal-trigger" />
+        <p>Flyer Design for a female Salon Brand</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.26_fb3f816e.jpg" alt="Pharmacy Company Branding" class="modal-trigger" />
+        <p>Wordmark Logo design for a pharmaceutical company.</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.16.54_12823d9a.jpg" alt="Church Flyer Design" class="modal-trigger" />
+        <p>Eye-catching church flyer designed to inspire and inform.</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.19_749fad89.jpg" alt="SMD Design" class="modal-trigger" />
+        <p>Eye-catching social media design for Torys Digital Hub.</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.20_8fb89d69.jpg" alt="Trip Flyer" class="modal-trigger" />
+        <p>A Trip to Owu Waterfall Informative Flyer</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 15.16.12_cb778e32.jpg" alt="Photo Manipulation" class="modal-trigger" />
+        <p>Digital illusionism - Alien Isolated on a Lonely Street</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 15.16.14_99168020.jpg" alt="Photo Manipulation" class="modal-trigger" />
+        <p>Glow In The Dark Butterflies Surrounding a Rabbit</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.22_919661d1.jpg" alt="Birthday Flyer" class="modal-trigger" />
+        <p>A Sonic-themed Birthday Flyer</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.22_b4354595.jpg" alt="Trip Flyer" class="modal-trigger" />
+        <p>Creative Hiking Flyer</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.22_f4b487a9.jpg" alt="Book Cover Design" class="modal-trigger" />
+        <p>A Book Cover Design</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.23_7d1c760d.jpg" alt="Book Cover Design" class="modal-trigger" />
+        <p>A Novel Cover Design</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 15.16.13_de79b570.jpg" alt="Photo Manipulation" class="modal-trigger" />
+        <p>A Horror Digital illusion</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.24_76e6211d.jpg" alt="Birthday Flyer" class="modal-trigger" />
+        <p>A Pink Birthday Flyer</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.26_ffdcfcc8.jpg" alt="Photo Manipulation" class="modal-trigger" />
+        <p>A Cleaning Service Flyer</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 15.16.14_03b2b3cd.jpg" alt="Photo Manipulation" class="modal-trigger" />
+        <p>Creative surreal visual of an Animal Floating Into Space.</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.25_fd11f7d4.jpg" alt="Photo Manipulation" class="modal-trigger" />
+        <p>Branding for Stylevoke a Fashion Industry</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.27_e00d4b3a.jpg" alt="Flyer Design" class="modal-trigger" />
+        <p>A Skincare Podcast Design</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 14.23.26_2ceef504.jpg" alt="Photo Manipulation" class="modal-trigger" />
+        <p>A Clearance Flyer for Cali Logistics</p>
+      </div>
+      <div class="design-item">
+        <img src="WhatsApp Image 2025-07-11 at 15.16.13_ec159f31.jpg" alt="Photo Manipulation" class="modal-trigger" />
+        <p>Eye-catching black and white Fire Photomanipulation designed to inspire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <h2>My Design Process</h2>
+    <p>I start with business goals, not just visual aspirations. Every project begins with understanding the audience, clarifying the challenge, and setting measurable outcomes. I sketch, iterate, test, and refine with clarity and intention.</p>
+    <h3 style="color:#cc0000;">Design Philosophy</h3>
+    <p>My work is guided by simplicity, empathy, and bold creativity. I value clarity over clutter, and always ask: how does this help the user? My designs are a conversation between intention and expression.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Let’s Connect</h2>
+    <p>Want to collaborate or just say hi? Reach out through any of the platforms below.</p>
+    <div class="contact-links">
+      <a href="https://wa.me/2348092284276" target="_blank" rel="noopener noreferrer">WhatsApp</a> |
+      <a href="https://www.instagram.com/graphics_genie/" target="_blank" rel="noopener noreferrer">Instagram</a> |
+      <a href="https://www.linkedin.com/in/princess-umez-b4593024a/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BvynIIeNTS%2B%2BqKtTRWnjbxg%3D%3D" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Graphics Genie | Designed by Princess Umez</p>
+  </footer>
+
+  <!-- Modal structure -->
+  <div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:2000;">
+    <span id="modalClose" style="position:absolute; top:20px; right:30px; font-size:40px; color:white; cursor:pointer;">&times;</span>
+    <img id="modalImage" src="" alt="Preview" style="max-width:90%; max-height:90%; border-radius:10px; box-shadow: 0 0 15px white;" />
+  </div>
+
+  <script>
+    // Dark mode toggle
+    const toggleButton = document.getElementById('themeToggle');
+    toggleButton.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      // Also toggle header and footer colors for dark mode
+      document.querySelector('header').classList.toggle('dark-mode');
+      document.querySelector('footer').classList.toggle('dark-mode');
+    });
+
+    // Modal image preview
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const modalClose = document.getElementById('modalClose');
+    const images = document.querySelectorAll('.modal-trigger');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+      });
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modalImg.src = '';
+      modalImg.alt = '';
+    });
+
+    // Close modal on outside click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        modalImg.src = '';
+        modalImg.alt = '';
+      }
+    });
+  </script>
+</body>
+</html>
